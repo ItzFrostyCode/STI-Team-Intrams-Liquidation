@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef0f2; color: #000; font: 14px/1.35 Calibri, Carlito, Arial, sans-serif; }
+
+/* Top bar */
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 20px; background: #fff; border-bottom: 1px solid #ccc; }
+.summary { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { min-width: 150px; padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px; }
+.stat span { display: block; font-size: 12px; font-weight: bold; color: #555; }
+.stat strong { font-size: 20px; }
+.stat b { font-weight: inherit; }
+[data-status="may-sobra"] .balance { background: #e3f6e5; border-color: #2e7d32; color: #1b5e20; }
+[data-status="kulang"] .balance { background: #fde7e7; border-color: #c62828; color: #b71c1c; }
+.balance span { color: inherit; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.notice { flex-basis: 100%; margin: 0; color: #b71c1c; font-weight: bold; }
+button { font: inherit; padding: 6px 12px; background: #fff; border: 1px solid #999; border-radius: 5px; cursor: pointer; }
+button:hover { background: #f0f0f0; }
+button.primary { background: #0a67b1; border-color: #0a67b1; color: #fff; }
+button.delete { padding: 2px 8px; color: #b71c1c; border-color: #e0a0a0; }
+button.add { position: absolute; left: 4px; top: 1px; padding: 0 8px; font-weight: normal; line-height: 1.2; }
+
+/* Report sheet */
+.sheet { max-width: 1180px; margin: 20px auto; padding: 24px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+.letterhead { position: relative; text-align: center; margin-bottom: 14px; min-height: 64px; }
+.letterhead img { position: absolute; left: 0; top: 0; height: 60px; }
+.letterhead h1, .letterhead h2 { margin: 4px 0; font-size: 20px; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid #000; padding: 2px 5px; vertical-align: middle; overflow-wrap: anywhere; }
+th { background: #d9d9d9; text-align: center; }
+.info th, .summary-table td, .signatures th:first-child, tfoot th { text-align: left; }
+.section { text-align: center !important; }
+.collections td, .collections th, .collections input, .collections tfoot th { text-align: center; }
+.collections input[type="date"] { width: auto; }
+caption { padding: 2px 5px; background: #d9d9d9; border: 1px solid #000; border-bottom: 0; font-weight: bold; text-align: center; }
+.control { margin-bottom: 4px; font-weight: bold; }
+.control input { flex: 0 0 200px; font-weight: normal; }
+
+.c-date { width: 128px; }
+.c-ref { width: 110px; }
+.c-treasurer { width: 240px; }
+.c-count { width: 55px; }
+.c-money { width: 88px; }
+.c-money-wide { width: 160px; }
+.c-type { width: 90px; }
+.c-action { width: 76px; }
+
+input, textarea, select { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; padding: 3px 0; }
+textarea { display: block; resize: none; overflow: hidden; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #1a73e8; background: #fff; }
+input[type="date"] { min-width: 0; }
+label { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.num, .summary-table td.num { text-align: right; }
+label input { flex: 1; }
+.strong { font-weight: bold; }
+.title { font-weight: bold; }
+.empty { text-align: center; color: #777; padding: 10px; }
+tr.problem { background: #fff4c2; }
+input.invalid { background: #fde7e7; color: #b71c1c; }
+
+.signatures td { text-align: center; }
+.signatures input { text-align: center; }
+.sign { height: 52px; }
+
+@media (max-width: 900px) {
+  .sheet { overflow-x: auto; margin: 0; padding: 12px; }
+  .info, .ledger, .summary-table, .signatures { min-width: 860px; }
+}
+
+/* Print / PDF: Letter, margins 0.25in top and bottom, 0.75in left and right.
+   js/app.js adds "printing" to the body and shrinks the sheet so it fits on one page. */
+@page { size: letter portrait; margin: 0.25in 0.75in; }
+
+body.printing { background: #fff; font-size: 10px; }
+body.printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.printing .no-print { display: none !important; }
+body.printing col.no-print { width: 0; }
+body.printing .sheet { width: 7in; max-width: none; margin: 0 auto; padding: 0; box-shadow: none; overflow: visible; }
+body.printing .info, body.printing .ledger, body.printing .summary-table, body.printing .signatures { min-width: 0; }
+body.printing th, body.printing td { padding: 1px 3px; }
+body.printing input, body.printing textarea { padding: 1px 0; }
+body.printing .letterhead { min-height: 48px; margin-bottom: 8px; }
+body.printing .letterhead img { height: 44px; }
+body.printing .letterhead h1, body.printing .letterhead h2 { font-size: 15px; }
+body.printing .sign { height: 40px; }
+body.printing .c-date { width: 68px; }
+body.printing .c-ref { width: 72px; }
+body.printing .c-treasurer { width: 170px; }
+body.printing .c-count { width: 42px; }
+body.printing .c-money { width: 60px; }
+body.printing .c-money-wide { width: 100px; }
+body.printing tfoot { display: table-row-group; }
+body.printing tr.problem, body.printing input.invalid { background: none; }
+body.printing input::placeholder { color: transparent; }
+body.printing input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+body.printing input.blank { visibility: hidden; }
+.collections .c-date { width: 160px; }
+body.printing .collections .c-date { width: 110px; }
+
+/* Page Preview: the sheet on a Letter page with the same margins as the PDF. */
+body.preview { background: #eef0f2; }
+body.preview .toolbar { display: flex !important; font-size: 14px; }
+body.preview .paper { width: 8.5in; height: 11in; margin: 20px auto; padding: 0.25in 0.75in; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); overflow: hidden; }
+body.preview .sheet { pointer-events: none; }
+.signatures tr:not(:first-child) th { background: none; }
+.expenses td, .expenses input, .expenses textarea, .expenses select { text-align: center; text-align-last: center; }
+td.pick { cursor: pointer; }
+td.pick:hover { background: #e8f0fe; }
+.summary-table td.negative { color: #c62828; }
+
+/* Tables sit directly on each other, sharing one border line. */
+caption { position: relative; border-top: 0; }
+.ledger, .summary-table, .signatures { margin: 0; }
+.summary-table, .signatures { margin-top: -1px; }
+
+/* Blank row above Subtotals, as tall as a data row. */
+.spacer td { height: 32px; }
+body.printing .spacer td { height: 21px; }
+.spacer td { border-left-style: hidden; border-right-style: hidden; }
+.expenses textarea[data-field="particulars"] { text-align: left; text-align-last: auto; }
+.expenses input[data-field="ref"], .expenses input[data-field="count"], .expenses input[data-field="unitCost"], .expenses td.num { text-align: right; text-align-last: right; }
+
+/* Closing section, laid out like the school template. */
+.closing th { text-align: left; }
+.closing th.mid { text-align: center; }
+.cash-return { float: right; font-weight: normal; }
+.closing tr.acc td { border: 0; }
+.closing tr.acc td:first-child { padding-left: 14%; border-left: 1px solid #000; }
+.closing tr.acc td:last-child { border-right: 1px solid #000; }
+.closing tr.acc td.php { text-align: right; font-weight: bold; }
+.closing tr.acc td.amt { border-bottom: 1px solid #000; }
+.closing tr.acc td.boxed { border: 2px solid #000; font-weight: bold; }
+.expenses td.negative { color: #c62828; }
+#blank-rows td { height: 21px; }

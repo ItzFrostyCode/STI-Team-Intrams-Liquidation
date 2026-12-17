@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Intramurals Liquidation Report - Emerald Vanguard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div id="summary" class="summary" data-status="sakto">
+      <div class="stat"><span>Total Collection</span><strong>₱<b id="sum-collection">0.00</b></strong></div>
+      <div class="stat"><span>Total Expenses</span><strong>₱<b id="sum-expenses">0.00</b></strong></div>
+      <div class="stat balance"><span id="status-label">BALANCE</span><strong>₱<b id="sum-balance">0.00</b></strong></div>
+    </div>
+    <div class="actions">
+      <button type="button" data-action="preview" id="preview-button">Page Preview</button>
+      <button type="button" data-action="print" class="primary">Export PDF</button>
+      <button type="button" data-action="backup">Save Backup</button>
+      <button type="button" data-action="restore">Load Backup</button>
+      <input type="file" id="restore-file" accept="application/json,.json" hidden>
+    </div>
+    <p id="notice" class="notice" role="alert" hidden></p>
+  </header>
+
+  <div class="paper">
+  <main class="sheet">
+    <div class="letterhead">
+      <img src="assets/sti-logo.png" alt="STI">
+      <div>
+        <h1>STI - DAVAO</h1>
+        <h2>Intramurals Liquidation Report Form (ILRF)</h2>
+      </div>
+    </div>
+
+    <label class="control">Control No. <input data-info="controlNo" aria-label="Control number"></label>
+
+    <table class="info">
+      <colgroup><col style="width:22%"><col></colgroup>
+      <tr><th>Liquidation Report of</th><td><input data-info="reportOf" aria-label="Liquidation report of"></td></tr>
+      <tr><th>Project Title</th><td><textarea data-info="projectTitle" rows="1" class="title" aria-label="Project title"></textarea></td></tr>
+      <tr><th>Date</th><td><input type="date" data-info="projectDate" aria-label="Project date"></td></tr>
+    </table>
+
+    <table class="ledger collections">
+      <caption>FUNDS COLLECTED</caption>
+      <colgroup><col class="c-date"><col class="c-date"><col><col class="c-money-wide"><col class="c-action no-print"></colgroup>
+      <thead>
+        <tr><th>Date From</th><th>Date To</th><th>Treasurer</th><th>Amount</th><th class="no-print"></th></tr>
+      </thead>
+      <tbody id="collection-rows"></tbody>
+    </table>
+
+    <table class="ledger expenses">
+      <caption>DETAILS OF EXPENSES<button type="button" data-action="add-expense" class="add no-print">+ Add Expense</button></caption>
+      <colgroup>
+        <col class="c-date"><col><col id="ref-col" class="c-ref"><col class="c-count"><col class="c-money">
+        <col class="c-money"><col class="c-money"><col class="c-money"><col class="c-action no-print">
+      </colgroup>
+      <thead>
+        <tr><th>Date</th><th>Particulars</th><th>OR#/Ref</th><th>Count</th><th>Unit Cost</th><th>Meal</th><th>Fare</th><th>Others</th><th class="no-print"></th></tr>
+      </thead>
+      <tbody id="expense-rows"></tbody>
+      <tbody id="blank-rows"></tbody>
+      <tbody class="no-print"><tr id="expense-empty"><td colspan="9" class="empty">No expenses recorded. Click “+ Add Expense”.</td></tr></tbody>
+      <tfoot>
+        <tr class="spacer"><td colspan="8"></td><td class="no-print"></td></tr>
+        <tr>
+          <th colspan="5">Subtotals</th>
+          <td class="num" id="sub-Meal">-</td><td class="num" id="sub-Fare">-</td><td class="num" id="sub-Others">-</td>
+          <td class="no-print"></td>
+        </tr>
+        <tr><th colspan="5">Grand Total</th><td colspan="3" class="num strong" id="grand-total">0.00</td><td class="no-print"></td></tr>
+        <tr><th colspan="5">Amount Overspent (Saved)</th><td colspan="3" class="num strong" id="over-saved"></td><td class="no-print"></td></tr>
+      </tfoot>
+    </table>
+
+    <table class="summary-table closing keep">
+      <colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col style="width:8%"><col style="width:6%"><col style="width:14%"><col style="width:14%"></colgroup>
+      <tr><th colspan="7">Justification for the Overspent Amount</th></tr>
+      <tr><td colspan="7"><textarea data-info="justification" rows="1" aria-label="Justification"></textarea></td></tr>
+      <tr><th colspan="7" class="section">LIQUIDATION SUMMARY</th></tr>
+      <tr class="acc"><td colspan="3">Total Collection <span class="as-of"></span></td><td colspan="2" class="php">Php</td><td class="num amt" id="acc-collection">0.00</td><td></td></tr>
+      <tr class="acc"><td colspan="5">Amount on this Liquidation</td><td class="num amt boxed" id="acc-expenses">0.00</td><td></td></tr>
+      <tr class="acc"><td colspan="5">Available Balance</td><td class="num amt" id="acc-balance">0.00</td><td></td></tr>
+    </table>
+
+    <div class="keep">
+      <table class="signatures">
+        <colgroup><col style="width:14%"><col style="width:26%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+        <tr><th></th><th>Prepared by:</th><th>Reviewed by:</th><th>Endorsed by:</th><th>Approved by:</th></tr>
+        <tr class="sign"><th>Signature</th><td></td><td></td><td></td><td></td></tr>
+        <tr><th>Printed Name</th><td><input data-info="preparedName" aria-label="Printed name"></td><td><input data-info="reviewedName" aria-label="Reviewed Printed Name"></td><td><input data-info="endorsedName" aria-label="Endorsed Printed Name"></td><td><input data-info="approvedName" aria-label="Approved Printed Name"></td></tr>
+        <tr><th>Position</th><td><input data-info="preparedPosition" aria-label="Position"></td><td><input data-info="reviewedPosition" aria-label="Reviewed Position"></td><td><input data-info="endorsedPosition" aria-label="Endorsed Position"></td><td><input data-info="approvedPosition" aria-label="Approved Position"></td></tr>
+        <tr><th>Date</th><td><input type="date" data-info="preparedDate" aria-label="Date signed"></td><td><input type="date" data-info="reviewedDate" aria-label="Reviewed Date"></td><td><input type="date" data-info="endorsedDate" aria-label="Endorsed Date"></td><td><input type="date" data-info="approvedDate" aria-label="Approved Date"></td></tr>
+        <tr><th>Remarks:</th><td colspan="4"><textarea data-info="remarks" rows="1" aria-label="Remarks"></textarea></td></tr>
+      </table>
+    </div>
+  </main>
+  </div>
+
+  <template id="collection-template">
+    <tr>
+      <td><input type="date" data-field="dateFrom" aria-label="Date from"></td>
+      <td><input type="date" data-field="dateTo" aria-label="Date to"></td>
+      <td><input data-field="treasurer" placeholder="Treasurer name" aria-label="Treasurer"></td>
+      <td><input data-field="amount" class="money" inputmode="decimal" placeholder="0.00" aria-label="Amount"></td>
+      <td class="no-print"><button type="button" data-action="delete" class="delete" aria-label="Delete row">Delete</button></td>
+    </tr>
+  </template>
+
+  <template id="expense-template">
+    <tr>
+      <td><input type="date" data-field="date" aria-label="Date"></td>
+      <td><textarea data-field="particulars" rows="1" aria-label="Particulars"></textarea></td>
+      <td><input data-field="ref" maxlength="30" aria-label="OR or reference"></td>
+      <td><input data-field="count" class="num money count" inputmode="decimal" aria-label="Count"></td>
+      <td><input data-field="unitCost" class="num money" inputmode="decimal" placeholder="0.00" aria-label="Unit cost"></td>
+      <td class="num pick" data-category="Meal" tabindex="0"></td>
+      <td class="num pick" data-category="Fare" tabindex="0"></td>
+      <td class="num pick" data-category="Others" tabindex="0"></td>
+      <td class="no-print"><button type="button" data-action="delete" class="delete" aria-label="Delete row">Delete</button></td>
+    </tr>
+  </template>
+
+  <script src="js/calc.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
